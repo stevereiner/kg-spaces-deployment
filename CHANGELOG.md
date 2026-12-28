@@ -5,6 +5,27 @@ All notable changes to KG Spaces Deployment are documented in this file. Version
 stack runs, with [KG Spaces ACA](https://github.com/stevereiner/kg-spaces-aca) and
 [KG Spaces for Nuxeo](https://github.com/stevereiner/kg-spaces-nuxeo) at the same version.
 
+## [2026-12-27] — v0.12.0: Flexible GraphRAG 0.12.0 and both KG Spaces apps at 0.12.0
+
+### Changed
+
+- **Version 0.12.0:** Flexible GraphRAG 0.12.0 images (backend, the three UIs, Langflow), and both
+  KG Spaces apps built from their `v0.12.0` tags with `@flexible-graphrag/angular-ui` 0.12.0.
+  - `.env`: `FLEXIBLE_GRAPHRAG_VERSION`, `KG_SPACES_ACA_GIT_REF`, `KG_SPACES_ACA_LIB_VERSION`,
+    `KG_SPACES_NUXEO_GIT_REF`.
+  - `flexible-graphrag/app-stack.override.yaml` and `langflow.override.yaml`: `0.12.0` image
+    defaults.
+  - Flexible GraphRAG 0.12.0 brings security fixes for graph Q&A and for names extracted from
+    documents, time limits for LLM and graph Q&A calls, and a fix for search results lost to one
+    bad score. See its
+    [changelog](https://github.com/stevereiner/flexible-graphrag/blob/main/CHANGELOG.md).
+- **The UIs' nginx configurations** (`flexible-graphrag/ui-*.nginx.conf`) are mounted as
+  `/etc/nginx/templates/default.conf.template`. The 0.12.0 UI images write
+  `conf.d/default.conf` at start, and exit when a read-only file is mounted there. If you have your
+  own copy of `app-stack.override.yaml`, change its three mounts too.
+- **`flexible-graphrag.env.sample`** refreshed from Flexible GraphRAG v0.12.0
+  (`scripts/sync-flexible-graphrag.sh v0.12.0`): `GRAPH_QA_TIMEOUT`.
+
 ## [2026-11-16] — v0.11.0: Flexible GraphRAG 0.11.0 and both KG Spaces apps at 0.11.0
 
 ### Changed
